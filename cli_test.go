@@ -31,7 +31,7 @@ func TestCLIBasicUsage(t *testing.T) {
 	testDir := createTestDir(t, "basic")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -65,7 +65,7 @@ output "instance_id" {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", inputFile, "--output-dir", outputDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", inputFile, "--output-dir", outputDir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed: %v\nOutput: %s", err, output)
@@ -90,7 +90,7 @@ func TestCLIPlan(t *testing.T) {
 	testDir := createTestDir(t, "plan")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -110,7 +110,7 @@ resource "aws_instance" "web" {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
 
-	cmd = exec.Command(binary, "plan", inputFile, "--output-dir", outputDir)
+	cmd = exec.CommandContext(t.Context(), binary, "plan", inputFile, "--output-dir", outputDir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed: %v\nOutput: %s", err, output)
@@ -129,7 +129,7 @@ func TestCLIDirectoryInput(t *testing.T) {
 	testDir := createTestDir(t, "directory")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -163,7 +163,7 @@ resource "aws_instance" "web2" {
 		t.Fatalf("Failed to create instances.tf: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", inputDir, "--output-dir", outputDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", inputDir, "--output-dir", outputDir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed: %v\nOutput: %s", err, output)
@@ -192,7 +192,7 @@ func TestCLIRecursiveDirectoryInput(t *testing.T) {
 	testDir := createTestDir(t, "recursive")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -222,7 +222,7 @@ resource "aws_instance" "sub_web" {
 		t.Fatalf("Failed to create sub instances.tf: %v", err)
 	}
 
-	cmd = exec.Command(binary, "plan", inputDir)
+	cmd = exec.CommandContext(t.Context(), binary, "plan", inputDir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed: %v\nOutput: %s", err, output)
@@ -237,7 +237,7 @@ resource "aws_instance" "sub_web" {
 		t.Errorf("Variables file should be processed in root directory")
 	}
 
-	cmd = exec.Command(binary, "plan", inputDir, "--recursive")
+	cmd = exec.CommandContext(t.Context(), binary, "plan", inputDir, "--recursive")
 	output, err = cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed with recursive flag: %v\nOutput: %s", err, output)
@@ -257,7 +257,7 @@ func TestCLIWithConfigFile(t *testing.T) {
 	testDir := createTestDir(t, "config")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -301,7 +301,7 @@ groups:
 		t.Fatalf("Failed to create config file: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", inputFile, "--config", configFile, "--output-dir", outputDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", inputFile, "--config", configFile, "--output-dir", outputDir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("CLI execution failed: %v\nOutput: %s", err, output)
@@ -333,7 +333,7 @@ func TestCLIAutoConfigDetection(t *testing.T) {
 	testDir := createTestDir(t, "autoconfig")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -381,7 +381,7 @@ groups:
 		t.Fatalf("Failed to get absolute path for binary: %v", err)
 	}
 
-	cmd = exec.Command(absBinary, "run", absInputFile, "--output-dir", absOutputDir)
+	cmd = exec.CommandContext(t.Context(), absBinary, "run", absInputFile, "--output-dir", absOutputDir)
 	cmd.Dir = testDir
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -402,14 +402,14 @@ func TestCLIErrorHandling(t *testing.T) {
 	testDir := createTestDir(t, "error")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
 	}
 
 	nonexistentFile := filepath.Join(testDir, "nonexistent", "file.tf")
-	cmd = exec.Command(binary, "run", nonexistentFile)
+	cmd = exec.CommandContext(t.Context(), binary, "run", nonexistentFile)
 	output, err := cmd.CombinedOutput()
 	if err == nil {
 		t.Errorf("Expected error for nonexistent file, got none")
@@ -419,7 +419,7 @@ func TestCLIErrorHandling(t *testing.T) {
 		t.Errorf("Expected 'does not exist' error message, got: %s", output)
 	}
 
-	cmd = exec.Command(binary, "run")
+	cmd = exec.CommandContext(t.Context(), binary, "run")
 	_, err = cmd.CombinedOutput()
 	if err == nil {
 		t.Errorf("Expected error for missing arguments, got none")
@@ -438,7 +438,7 @@ func TestCLIErrorHandling(t *testing.T) {
 		t.Fatalf("Failed to create invalid config: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", inputFile, "--config", invalidConfigFile)
+	cmd = exec.CommandContext(t.Context(), binary, "run", inputFile, "--config", invalidConfigFile)
 	output, err = cmd.CombinedOutput()
 	if err == nil {
 		t.Errorf("Expected error for invalid config, got none")
@@ -453,7 +453,7 @@ func TestCLIIncompatibleFlags(t *testing.T) {
 	testDir := createTestDir(t, "incompatible")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -477,7 +477,7 @@ variable "test" {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", inputDir, "--output-dir", outputDir, "--recursive")
+	cmd = exec.CommandContext(t.Context(), binary, "run", inputDir, "--output-dir", outputDir, "--recursive")
 	output, err := cmd.CombinedOutput()
 	if err == nil {
 		t.Errorf("Expected error when using -o and -r together, got none")
