@@ -46,6 +46,30 @@ func TestValidatePath(t *testing.T) {
 	}
 }
 
+func TestIsWithinDir(t *testing.T) {
+	tests := []struct {
+		name string
+		path string
+		dir  string
+		want bool
+	}{
+		{name: "same directory", path: "/sys", dir: "/sys", want: true},
+		{name: "child path", path: "/sys/kernel", dir: "/sys", want: true},
+		{name: "sibling with shared prefix", path: "/system/project", dir: "/sys", want: false},
+		{name: "sibling with shared prefix (etc)", path: "/etcetera/main.tf", dir: "/etc", want: false},
+		{name: "root directory", path: "/home/user", dir: "/", want: true},
+		{name: "unrelated path", path: "/home/user", dir: "/etc", want: false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := validation.IsWithinDir(tt.path, tt.dir); got != tt.want {
+				t.Errorf("IsWithinDir(%q, %q) = %v, want %v", tt.path, tt.dir, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestValidateInputPath(t *testing.T) {
 	// Create temporary file in current directory for testing
 	tmpFile, err := os.CreateTemp(".", "test_*.tf")
