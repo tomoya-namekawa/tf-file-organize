@@ -233,10 +233,10 @@ When changing output format:
 ```toml
 [tools]
 go = "latest"
-golangci-lint = "v2.1.6"
+golangci-lint = "2.15.0"
 actionlint = "latest"
 pinact = "latest"
-"npm:@goreleaser/goreleaser" = "latest"
+goreleaser = "latest"
 ```
 
 ## Release Process
