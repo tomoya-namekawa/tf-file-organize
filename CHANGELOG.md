@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/tomoya-namekawa/tf-file-organize/compare/v0.5.3...v0.5.4) (2026-12-05)
+
+
+### Bug Fixes
+
+* **validation:** match directory boundaries in path checks ([#75](https://github.com/tomoya-namekawa/tf-file-organize/issues/75)) ([a17436b](https://github.com/tomoya-namekawa/tf-file-organize/commit/a17436b3fd520f9d457a19e1410d84d7246445b5))
+
 ## [0.5.3](https://github.com/tomoya-namekawa/tf-file-organize/compare/v0.5.2...v0.5.3) (2025-12-12)
 
 
