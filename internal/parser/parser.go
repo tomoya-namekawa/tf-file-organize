@@ -13,6 +13,11 @@ import (
 	"github.com/tomoya-namekawa/tf-file-organize/pkg/types"
 )
 
+const (
+	labelName = "name"
+	labelType = "type"
+)
+
 type Parser struct {
 	parser *hclparse.Parser
 }
@@ -47,13 +52,13 @@ func (p *Parser) ParseFile(filename string) (*types.ParsedFile, error) {
 	schema := &hcl.BodySchema{
 		Blocks: []hcl.BlockHeaderSchema{
 			{Type: "terraform"},
-			{Type: "provider", LabelNames: []string{"name"}},
-			{Type: "variable", LabelNames: []string{"name"}},
+			{Type: "provider", LabelNames: []string{labelName}},
+			{Type: "variable", LabelNames: []string{labelName}},
 			{Type: "locals"},
-			{Type: "data", LabelNames: []string{"type", "name"}},
-			{Type: "resource", LabelNames: []string{"type", "name"}},
-			{Type: "module", LabelNames: []string{"name"}},
-			{Type: "output", LabelNames: []string{"name"}},
+			{Type: "data", LabelNames: []string{labelType, labelName}},
+			{Type: "resource", LabelNames: []string{labelType, labelName}},
+			{Type: "module", LabelNames: []string{labelName}},
+			{Type: "output", LabelNames: []string{labelName}},
 		},
 	}
 

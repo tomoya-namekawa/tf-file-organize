@@ -6,9 +6,11 @@ import (
 	"github.com/tomoya-namekawa/tf-file-organize/internal/version"
 )
 
+const organizeShortDescription = "Organize Terraform files by resource type"
+
 var rootCmd = &cobra.Command{
 	Use:     "tf-file-organize",
-	Short:   "Organize Terraform files by resource type",
+	Short:   organizeShortDescription,
 	Version: version.GetVersion(),
 	Long: `A CLI tool to split Terraform files into separate files organized by resource type.
 Each resource type will be placed in its own file following naming conventions.

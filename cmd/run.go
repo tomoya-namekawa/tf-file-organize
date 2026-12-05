@@ -18,7 +18,7 @@ var (
 // runCmd represents the run command
 var runCmd = &cobra.Command{
 	Use:   "run <input-path>",
-	Short: "Organize Terraform files by resource type",
+	Short: organizeShortDescription,
 	Long: `A CLI tool to split Terraform files into separate files organized by resource type.
 Each resource type will be placed in its own file following naming conventions.
 

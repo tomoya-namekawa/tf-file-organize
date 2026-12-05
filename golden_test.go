@@ -52,7 +52,7 @@ func TestGoldenFiles(t *testing.T) {
 			}
 
 			binary := filepath.Join(t.TempDir(), "tf-file-organize")
-			buildCmd := exec.Command("go", "build", "-o", binary)
+			buildCmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 			err := buildCmd.Run()
 			if err != nil {
 				t.Fatalf("Failed to build binary: %v", err)
@@ -65,7 +65,7 @@ func TestGoldenFiles(t *testing.T) {
 				args = append(args, "--config", configPath)
 			}
 
-			cmd := exec.Command(binary, args...)
+			cmd := exec.CommandContext(t.Context(), binary, args...)
 			output, err := cmd.CombinedOutput()
 			if err != nil {
 				t.Fatalf("Failed to process directory: %v\nOutput: %s", err, output)
@@ -182,7 +182,7 @@ func BenchmarkFileProcessing(b *testing.B) {
 	outputDir := filepath.Join("tmp", "benchmark-test")
 
 	binary := filepath.Join(b.TempDir(), "tf-file-organize")
-	buildCmd := exec.Command("go", "build", "-o", binary)
+	buildCmd := exec.CommandContext(b.Context(), "go", "build", "-o", binary)
 	err := buildCmd.Run()
 	if err != nil {
 		b.Fatalf("Failed to build binary: %v", err)
@@ -192,7 +192,7 @@ func BenchmarkFileProcessing(b *testing.B) {
 		_ = os.RemoveAll(outputDir)
 		_ = os.MkdirAll(outputDir, 0755)
 
-		cmd := exec.Command(binary, "run", inputDir, "--output-dir", outputDir)
+		cmd := exec.CommandContext(b.Context(), binary, "run", inputDir, "--output-dir", outputDir)
 		_, err := cmd.CombinedOutput()
 		if err != nil {
 			b.Fatalf("Failed to process directory: %v", err)

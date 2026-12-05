@@ -59,6 +59,7 @@ linters:
           - gocyclo
           - gosec
           - gocritic
+          - goconst
         path: _test\.go
       - linters:
           - gochecknoinits

@@ -12,7 +12,7 @@ func TestIdempotency(t *testing.T) {
 	testDir := createTestDir(t, "idempotency")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -44,7 +44,7 @@ output "instance_id" {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", testDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", testDir)
 	output1, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("First execution failed: %v\nOutput: %s", err, output1)
@@ -60,7 +60,7 @@ output "instance_id" {
 		t.Fatalf("Failed to read file contents after first run: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", testDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", testDir)
 	output2, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("Second execution failed: %v\nOutput: %s", err, output2)
@@ -76,7 +76,7 @@ output "instance_id" {
 		t.Fatalf("Failed to read file contents after second run: %v", err)
 	}
 
-	cmd = exec.Command(binary, "run", testDir)
+	cmd = exec.CommandContext(t.Context(), binary, "run", testDir)
 	output3, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("Third execution failed: %v\nOutput: %s", err, output3)
@@ -123,7 +123,7 @@ func TestIdempotencyWithConfig(t *testing.T) {
 	testDir := createTestDir(t, "idempotency-config")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -188,7 +188,7 @@ exclude_files:
 	var allOutputs [][]byte
 
 	for i := range 3 {
-		cmd = exec.Command(binary, "run", testDir, "--config", configFile)
+		cmd = exec.CommandContext(t.Context(), binary, "run", testDir, "--config", configFile)
 		output, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("Execution %d failed: %v\nOutput: %s", i+1, err, output)
@@ -235,7 +235,7 @@ func TestIdempotencyWithComplexContent(t *testing.T) {
 	testDir := createTestDir(t, "idempotency-complex")
 
 	binary := filepath.Join(testDir, "tf-file-organize")
-	cmd := exec.Command("go", "build", "-o", binary)
+	cmd := exec.CommandContext(t.Context(), "go", "build", "-o", binary)
 	err := cmd.Run()
 	if err != nil {
 		t.Fatalf("Failed to build binary: %v", err)
@@ -313,7 +313,7 @@ groups:
 
 	// Run the command 5 times to ensure complete idempotency
 	for i := 0; i < 5; i++ {
-		cmd = exec.Command(binary, "run", testDir, "--config", configFile)
+		cmd = exec.CommandContext(t.Context(), binary, "run", testDir, "--config", configFile)
 		output, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("Execution %d failed: %v\nOutput: %s", i+1, err, output)
@@ -340,7 +340,7 @@ groups:
 	// Read file content after each run to ensure it's identical
 	var contents []string
 	for range 3 {
-		cmd = exec.Command(binary, "run", testDir, "--config", configFile)
+		cmd = exec.CommandContext(t.Context(), binary, "run", testDir, "--config", configFile)
 		_, err := cmd.CombinedOutput()
 		if err != nil {
 			t.Fatalf("Failed to run command: %v", err)
