@@ -30,10 +30,10 @@ func ValidatePath(path string) error {
 
 	// Check if the absolute path is within current working directory or its subdirectories
 	// This allows relative paths like ../config.yaml but prevents access to system directories
-	if !strings.HasPrefix(absPath, cwd) {
+	if !isWithinDir(absPath, cwd) {
 		// Allow if it's still within a reasonable project scope
 		projectRoot := filepath.Dir(cwd)
-		if !strings.HasPrefix(absPath, projectRoot) {
+		if !isWithinDir(absPath, projectRoot) {
 			return fmt.Errorf("path outside allowed directory scope: %s", path)
 		}
 	}
@@ -41,12 +41,21 @@ func ValidatePath(path string) error {
 	// Ensure the path doesn't access system directories (additional protection)
 	systemDirs := []string{"/etc", "/bin", "/sbin", "/usr/bin", "/usr/sbin", "/sys", "/proc"}
 	for _, sysDir := range systemDirs {
-		if strings.HasPrefix(absPath, sysDir) {
+		if isWithinDir(absPath, sysDir) {
 			return fmt.Errorf("access to system directory not allowed: %s", path)
 		}
 	}
 
 	return nil
+}
+
+// isWithinDir reports whether path is dir itself or inside it.
+// A plain string prefix check would wrongly treat "/system" as inside "/sys".
+func isWithinDir(path, dir string) bool {
+	if path == dir {
+		return true
+	}
+	return strings.HasPrefix(path, strings.TrimSuffix(dir, string(filepath.Separator))+string(filepath.Separator))
 }
 
 // ValidateInputPath validates input file/directory with additional security checks
