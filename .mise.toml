@@ -3,7 +3,7 @@
 go = "1.27.4"
 
 # Development tools (CI uses dedicated actions)
-pinact = "3.4.2"
+pinact = "3.10.1"
 
 # GitHub Actions linting tools
 actionlint = "1.7.12"
