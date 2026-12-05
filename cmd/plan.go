@@ -20,7 +20,7 @@ var planCmd = &cobra.Command{
 	Short: "Show what would be done without actually creating files",
 	Long: `Preview the organization of Terraform files without making any changes.
 
-This is equivalent to 'run --dry-run' but as a dedicated subcommand.
+This works like 'run' (without --backup) but does not create, modify or remove any files.
 Shows which files would be created and how blocks would be organized.
 
 Input can be either a single .tf file or a directory containing .tf files.
