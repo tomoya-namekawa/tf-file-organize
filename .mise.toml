@@ -1,6 +1,6 @@
 [tools]
 # Go toolchain
-go = "1.27.4"
+go = "1.27.5"
 
 # Development tools (CI uses dedicated actions)
 pinact = "5.0.2"
