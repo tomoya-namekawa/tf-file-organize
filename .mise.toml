@@ -8,7 +8,7 @@ pinact = "5.0.2"
 # GitHub Actions linting tools
 actionlint = "1.7.12"
 golangci-lint = "2.15.0"
-goreleaser = "2.20.4"
+goreleaser = "2.20.6"
 terraform = "1.17.3"
 
 [env]
